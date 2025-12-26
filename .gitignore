@@ -1,0 +1,16 @@
+# VS Code settings (không cần thiết)
+.vscode/settings.json
+
+# File ghi chú cá nhân
+các thẻ thông dụng
+*.vscode/các thẻ thông dụng
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+

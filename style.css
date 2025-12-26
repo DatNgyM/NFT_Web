@@ -1,0 +1,1008 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+a{
+    text-decoration: none;
+    color: #000;
+}
+
+img{
+    object-fit: cover;
+}
+
+body{
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+    min-height: 100vh;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+nav{
+    padding: 0 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    position: relative;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}
+
+nav a.logo{
+    font-size: 33px;
+    color: #2d3748;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+nav .links a:not(:last-child){
+    margin-right: 20px;
+    color: #4a5568;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav .links a:hover{
+    color: #2d3748;
+}
+
+nav .login button{
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    background-color: transparent;
+    color: #4a5568;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+nav .login button:hover{
+    background-color: rgba(45, 55, 72, 0.05);
+}
+
+nav .login button.signup{
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border-radius: 8px;
+    margin-right: 14px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+nav .login button.signup:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+header{
+    padding: 0 80px;
+    height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* Decorative shapes for header */
+.decorative-shapes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.1;
+    animation: float 8s infinite ease-in-out;
+}
+
+.shape-1 {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    top: -100px;
+    right: 10%;
+    animation-name: float1;
+    animation-duration: 10s;
+    animation-delay: 0s;
+}
+
+.shape-2 {
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    bottom: 20%;
+    right: 5%;
+    animation-name: float2;
+    animation-duration: 12s;
+    animation-delay: 2s;
+}
+
+.shape-3 {
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    top: 30%;
+    left: -50px;
+    animation-name: float3;
+    animation-duration: 9s;
+    animation-delay: 1s;
+}
+
+@keyframes float1 {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(50px, 30px);
+    }
+    50% {
+        transform: translate(0, 60px);
+    }
+    75% {
+        transform: translate(-50px, 30px);
+    }
+}
+
+@keyframes float2 {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(-40px, -40px);
+    }
+    50% {
+        transform: translate(-80px, 0);
+    }
+    75% {
+        transform: translate(-40px, 40px);
+    }
+}
+
+@keyframes float3 {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(60px, -30px);
+    }
+    50% {
+        transform: translate(120px, 0);
+    }
+    75% {
+        transform: translate(60px, 30px);
+    }
+}
+
+.header-image-wrapper {
+    position: relative;
+    z-index: 2;
+}
+
+.header-image-wrapper img {
+    width: 600px;
+    filter: drop-shadow(0 20px 40px rgba(102, 126, 234, 0.2));
+    transition: transform 0.3s ease;
+}
+
+.header-image-wrapper:hover img {
+    transform: translateY(-10px) scale(1.02);
+}
+
+.header-placeholder {
+    width: 600px;
+    height: 600px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+}
+
+.header-placeholder svg {
+    width: 100%;
+    height: 100%;
+}
+
+header .left{
+    width: 700px;
+}
+
+header .left h1{
+    font-size: 80px;
+    color: #1a202c;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+header .left h1 span{
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+header .left p{
+    margin: 40px 0;
+    color: #718096;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+header .left a{
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    width: 200px;
+    padding: 14px 24px;
+    border-radius: 60px;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    transition: all 0.3s ease;
+}
+
+header .left a:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+}
+
+header .left a i{
+    background-color: rgba(255, 255, 255, 0.2);
+    font-size: 24px;
+    border-radius: 50%;
+    padding: 8px;
+    color: #fff;
+}
+
+header .left a span{
+    color: #fff;
+    margin-left: 10px;
+    font-weight: 600;
+}
+
+header img{
+    width: 600px;
+}
+
+h2.separator{
+    padding: 0 80px;
+    font-size: 40px;
+    margin-top: 40px;
+    color: #1a202c;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+}
+
+/* Section decorative elements */
+.section-decoration {
+    position: absolute;
+    width: 100%;
+    height: 500px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.05;
+}
+
+.section-decoration::before,
+.section-decoration::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.section-decoration::before {
+    width: 400px;
+    height: 400px;
+    top: -200px;
+    right: 10%;
+    animation: pulse 8s infinite ease-in-out;
+}
+
+.section-decoration::after {
+    width: 300px;
+    height: 300px;
+    bottom: -150px;
+    left: 5%;
+    animation: pulse 10s infinite ease-in-out;
+    animation-delay: 2s;
+}
+
+.decoration-2::before {
+    left: 15%;
+    right: auto;
+    animation-delay: 1s;
+}
+
+.decoration-2::after {
+    right: 10%;
+    left: auto;
+    animation-delay: 3s;
+}
+
+.decoration-3::before {
+    top: -100px;
+    right: 20%;
+    width: 350px;
+    height: 350px;
+}
+
+.decoration-3::after {
+    bottom: -100px;
+    left: 15%;
+    width: 250px;
+    height: 250px;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.05;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.08;
+    }
+}
+
+.sell-nft{
+    padding: 0 80px;
+    margin: 50px 0 80px;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.sell-nft .item,
+.nft-shop .nft-list .item{
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.sell-nft .item:hover,
+.nft-shop .nft-list .item:hover,
+.sellers .item:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.sell-nft .item {
+    position: relative;
+    overflow: hidden;
+}
+
+.item-icon-wrapper {
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    opacity: 0.05;
+    z-index: 0;
+}
+
+.item-icon-bg {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    transform: scale(1.5);
+}
+
+.sell-nft .item .header{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.sell-nft .item .header i{
+    font-size: 40px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    z-index: 1;
+}
+
+.sell-nft .item .header h5{
+    font-size: 17px;
+}
+
+.sell-nft .item p{
+    margin-top: 10px;
+    padding: 0 4px;
+    position: relative;
+    z-index: 1;
+}
+
+.nft-shop{
+    padding: 0 80px;
+    margin-top: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.nft-shop .category{
+    display: flex;
+    gap: 14px;
+}
+
+.nft-shop .category a{
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 10px 18px;
+    font-size: 15px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    color: #4a5568;
+    font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.nft-shop .category a:hover{
+    color: #fff;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.nft-shop .nft-list{
+    padding: 40px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.nft-image-wrapper {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.nft-shop .nft-list .item img,
+.nft-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    filter: brightness(1);
+    object-fit: cover;
+}
+
+.nft-placeholder {
+    display: block;
+}
+
+.nft-placeholder svg {
+    width: 100%;
+    height: 100%;
+}
+
+.nft-shop .nft-list .item:hover img,
+.nft-shop .nft-list .item:hover .nft-placeholder {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+.nft-shop .nft-list .item .info{
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #edecec;
+}
+
+.nft-shop .nft-list .item .info h5{
+    font-size: 18px;
+}
+
+.nft-shop .nft-list .item .info .btc{
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nft-shop .nft-list .item .btc i{
+    font-size: 22px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nft-shop .nft-list .item .btc p{
+    font-size: 12px;
+    color: #667eea;
+    font-weight: 600;
+}
+
+.nft-shop .nft-list .item .info > p{
+    font-size: 12px;
+    color: #989898;
+}
+
+.nft-shop .nft-list .item .bid{
+    padding: 14px 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nft-shop .nft-list .item .bid p,
+.nft-shop .nft-list .item .bid a{
+    background-color: #edecec;
+    padding: 6px 10px;
+    font-size: 13px;
+    border-radius: 10px;
+}
+
+.nft-shop .nft-list .item .bid a{
+    color: #667eea;
+    background: transparent;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.nft-shop .nft-list .item .bid a:hover{
+    color: #fff;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.view-more{
+    margin: 10px 0 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.view-more button{
+    padding: 12px 28px;
+    font-size: 16px;
+    border: none;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #4a5568;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.view-more button:hover{
+    color: #fff;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+}
+
+.sellers{
+    padding: 0 80px;
+    margin: 40px 0 80px;
+    display: flex;
+    gap: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.sellers .item{
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex;
+    align-items: center;
+    width: 25%;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 18px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.profile-image-wrapper {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+}
+
+.sellers .item img,
+.profile-placeholder {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(102, 126, 234, 0.2);
+    transition: all 0.3s ease;
+}
+
+.profile-placeholder {
+    display: block;
+}
+
+.profile-placeholder svg {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+.sellers .item:hover img,
+.sellers .item:hover .profile-placeholder {
+    border-color: rgba(102, 126, 234, 0.5);
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.sellers .item .info p{
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+footer{
+    background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+    color: #fff;
+    padding: 100px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+    margin-top: 80px;
+}
+
+footer h3{
+    font-size: 48px;
+}
+
+footer .right{
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 26px;
+}
+
+footer .right .links{
+    display: flex;
+    gap: 30px;
+}
+
+footer .right .links a{
+    color: #989898;
+    transition: color 0.3s ease;
+}
+
+footer .right .links a:hover{
+    color: #fff;
+}
+
+footer .right .social{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+footer .right .social i{
+    font-size: 30px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+footer .right .social i:hover{
+    color: #667eea;
+    transform: translateY(-3px);
+}
+
+footer .right p{
+    font-size: 13px;
+    color: #777;
+}
+
+@media screen and (max-width: 1400px) {
+    
+    nav,
+    header,
+    h2.separator,
+    .sell-nft,
+    .nft-shop,
+    .sellers{
+        padding: 0 40px;
+    }
+
+    header .left h1{
+        font-size: 60px;
+    }
+
+    header img,
+    .header-image-wrapper img{
+        width: 540px;
+    }
+    
+    .header-placeholder {
+        width: 540px;
+        height: 540px;
+    }
+
+    .nft-image-wrapper {
+        width: 220px;
+        height: 220px;
+    }
+    
+    .nft-shop .nft-list .item img,
+    .nft-placeholder {
+        width: 100%;
+        height: 100%;
+    }
+
+    footer{
+        padding: 100px 40px;
+    }
+
+    footer h3{
+        font-size: 38px;
+    }
+
+}
+
+@media screen and (max-width: 1200px) {
+    
+    header .left h1{
+        font-size: 48px;
+    }
+
+    header img,
+    .header-image-wrapper img{
+        width: 480px;
+    }
+    
+    .header-placeholder {
+        width: 480px;
+        height: 480px;
+    }
+
+    h2.separator{
+        font-size: 34px;
+    }
+
+    .sell-nft .item .header i{
+        font-size: 36px;
+    }
+
+    .sell-nft .item .header h5{
+        font-size: 15px;
+    }
+
+    .sell-nft .item p{
+        font-size: 13px;
+    }
+
+    .nft-shop .nft-list{
+        flex-wrap: wrap;
+        row-gap: 30px;
+    }
+
+    .nft-shop .nft-list .item{
+        width: 48%;
+    }
+
+    .nft-image-wrapper {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+    }
+    
+    .nft-shop .nft-list .item img,
+    .nft-placeholder {
+        width: 100%;
+        height: 100%;
+    }
+
+    .sellers{
+        flex-wrap: wrap;
+    }
+
+    .sellers .item{
+        width: 48%;
+    }
+
+    footer .links a{
+        font-size: 15px;
+    }
+
+}
+
+@media screen and (max-width: 992px) {
+    
+    nav a.logo{
+        font-size: 28px;
+    }
+
+    nav .links a{
+        font-size: 14px;
+    }
+
+    header{
+        flex-direction: column-reverse;
+        height: auto;
+        margin-bottom: 60px;
+    }
+
+    header .left{
+        width: 100%;
+    }
+
+    header img,
+    .header-image-wrapper img{
+        width: 100%;
+    }
+    
+    .header-image-wrapper {
+        width: 100%;
+        margin-top: 30px;
+    }
+    
+    .header-placeholder {
+        width: 100%;
+        height: auto;
+    }
+    
+    .decorative-shapes {
+        display: none;
+    }
+
+    .sell-nft{
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .sell-nft .item{
+        width: 48%;
+    }
+
+    .sellers{
+        gap: 20px;
+    }
+
+    footer{
+        flex-direction: column;
+        padding: 60px 40px;
+    }
+
+    footer h3{
+        margin-bottom: 40px;
+        font-size: 32px;
+    }
+
+    footer .right{
+        width: 100%;
+        align-items: center;
+    }
+
+}
+
+@media screen and (max-width: 768px) {
+    
+    nav,
+    header,
+    h2.separator,
+    .sell-nft,
+    .nft-shop,
+    .sellers{
+        padding: 0 20px;
+    }
+
+    nav a.logo{
+        display: none;
+    }
+
+    nav .links a{
+        font-size: 12px;
+    }
+
+    nav .login button{
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+
+    header .left h1{
+        font-size: 36px;
+    }
+
+    header .left p{
+        font-size: 14px;
+    }
+
+    header .left a{
+        padding: 6px;
+        width: 160px;
+        font-size: 14px;
+    }
+
+    header .left a i{
+        padding: 6px;
+    }
+
+    h2.separator{
+        font-size: 30px;
+    }
+
+    footer{
+        padding: 40px 20px;
+    }
+
+}
+
+@media screen and (max-width: 576px) {
+    
+    header .left h1{
+        font-size: 30px;
+    }
+
+    .sell-nft .item{
+        width: 100%;
+    }
+
+    .nft-shop .nft-list .item,
+    .sellers .item{
+        width: 47%;
+    }
+
+    .nft-shop .category a{
+        font-size: 13px;
+    }
+
+}
